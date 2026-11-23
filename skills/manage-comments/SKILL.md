@@ -71,7 +71,6 @@ Permanent: `delete_comment` takes `user`, `platform` (instagram / facebook / you
 - `504 bluesky_send_unconfirmed` means the DM may have gone out. Read the conversation before sending anything again, and never retry it automatically. `403 bluesky_recipient_unavailable` (with `reason`) means the person does not accept DMs from this account.
 
 - WhatsApp (`platform: "whatsapp"`): the profile's own WhatsApp Business number, connected from the dashboard or the white-label connect page with Meta's Embedded Signup (WhatsApp is never a publishing destination). Conversations hold the messages since the number was connected (90 days); `participant_id` is the person's phone number and each chat has `window_open_until`. Received media come as `media_id`. `send_dm` does not take WhatsApp yet: send through the REST API (`POST /api/uploadposts/dms/send` with `platform: "whatsapp"`, https://docs.upload-post.com/api/whatsapp-dms) until `send_dm` takes it. Free text only within 24 hours of the person's last message; outside it only an approved template (`whatsapp_template_required`). Meta bills conversations to the user's WhatsApp Business account.
-- Facebook Messenger (`platform: "facebook"`) is in limited rollout: an account without access gets `403 messenger_not_enabled`, and no plan, setting or reconnect changes that; the user can ask Upload-Post support for access. Do not offer it as available.
 
 DMs are private but still sent as the user: show the text and get approval before sending, especially in bulk.
 

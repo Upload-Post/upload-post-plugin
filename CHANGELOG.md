@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- WhatsApp DMs: `manage-comments`, `FEATURES.md`, `GEMINI.md` and `README.md` cover reading WhatsApp chats with `list_dm_conversations` (`platform: "whatsapp"`), the 24-hour window and templates, and point sending to the REST API until `send_dm` accepts WhatsApp. Facebook Messenger is described as limited rollout (`403 messenger_not_enabled`).
+- WhatsApp DMs: `manage-comments`, `FEATURES.md`, `GEMINI.md` and `README.md` cover reading WhatsApp chats with `list_dm_conversations` (`platform: "whatsapp"`), the 24-hour window and templates, and point sending to the REST API until `send_dm` accepts WhatsApp.
 
 ## [0.8.0] — unreleased
 
