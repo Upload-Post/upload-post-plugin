@@ -29,7 +29,7 @@ Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `m
    - `202 pending_regulatory`: paid, our carrier is reviewing the documents. The `phone_number_activated` or `phone_number_declined` webhook (declined = refunded) tells when it is done.
    - `409 purchase_velocity` (one purchase every 10 minutes), `409 phone_numbers_limit_reached`, `402 phone_numbers_payment_failed`.
 
-**Price:** 1.5x our carrier's monthly cost rounded up to the next whole dollar, between **$3 and $30 a month**, no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
+**Price:** 1.5x our carrier's monthly cost rounded up to the next whole dollar, between **$3 and $30 a month** (the same amount in EUR or GBP for accounts billed in those; other currencies get `409 phone_numbers_currency_unsupported`), no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
 
 ## Connect WhatsApp with the number
 
