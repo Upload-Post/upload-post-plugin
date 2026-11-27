@@ -7,7 +7,7 @@ description: Buy and run an Upload-Post phone number (paid plans) to connect Wha
 
 Use this skill when the user wants a phone number from Upload-Post: to connect WhatsApp Business on a number they do not have, to receive SMS or calls (with voicemail transcripts), to forward calls, or to manage, check the cost of or release a number they already bought.
 
-Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`) and `release_phone_number`. `purchase_phone_number`, `send_sms` and `release_phone_number` first return a preview: show it to the user and call again with `confirmed: true` only after their explicit OK.
+Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`), `fix_phone_number_kyc` (`resubmit`, `reply`), `manage_phone_kyc_links` (`create`, `revoke`) and `release_phone_number`. `purchase_phone_number`, `send_sms`, `fix_phone_number_kyc`, `manage_phone_kyc_links` and `release_phone_number` first return a preview: show it to the user and call again with `confirmed: true` only after their explicit OK.
 
 ## Before anything
 
@@ -27,7 +27,7 @@ Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `m
    - `200`: active.
    - `202 status: kyc_required`: nothing charged yet. `phone_numbers_read` `kyc_fields` lists what that country needs (ID or company certificate, tax id, proof of address under 3 months...). Call `purchase_phone_number` again with the same arguments and `purchase_intent_id` plus `values` / `documents`.
    - `202 pending_payment`: paid, the order with our carrier is still being confirmed. It becomes `active` or `failed` (charge refunded) within about 15 minutes: check `phone_numbers_read` `get`, never buy again (the same `purchase_intent_id` returns the same number).
-   - `202 pending_regulatory`: paid, our carrier is reviewing the documents. The `phone_number_activated` or `phone_number_declined` webhook (declined = refunded) tells when it is done.
+   - `202 pending_regulatory`: paid, our carrier is reviewing the documents. The `phone_number_activated` or `phone_number_declined` webhook tells when it is done. If it is declined, see **Fix a declined identity review** below.
    - `409 purchase_velocity` (one purchase every 10 minutes), `409 phone_numbers_limit_reached`, `402 phone_numbers_payment_failed`.
 
 **Price:** it varies by country and number type; never quote a fixed price. It is 1.5x our carrier's monthly cost for that country and type, rounded up to the next whole dollar, between **$3 and $30 a month** (e.g. carrier cost $2.40 → $3.60 → $4; $7.30 → $10.95 → $11; under $2 → $3; anything that would go over $30 is not offered). Quote the real price from `countries` or `search_available` (the same amount in EUR or GBP for accounts billed in those; other currencies get `409 phone_numbers_currency_unsupported`), no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
@@ -46,7 +46,20 @@ Guide: https://docs.upload-post.com/guides/connect-whatsapp-phone-number
 
 - **SMS:** `phone_numbers_read` `messages`; send with `send_sms` (`to` in E.164, `text` up to 1600 characters) after the user confirms the exact text. US and Canadian numbers receive SMS but cannot send yet (`403 sms_registration_required`); some numbers have no SMS (`sms_not_supported`). Recipients who replied STOP are refused (`409 recipient_opted_out`); 10 messages per recipient per 24 h; spam, adult, gambling, drugs, crypto and loan content is refused (`422 sms_content_blocked`).
 - **Calls:** `manage_phone_number` `update_voice`: `forward_to` (`tel:+E164`, `null` stops forwarding; only geographic or mobile numbers in the number's country or the end user's country), `voicemail_enabled`, `voicemail_greeting`, `recording_enabled`, `transcription_enabled`, `transcription_language`. Voicemail always tells callers the call is recorded and transcribed. `phone_numbers_read` `calls` gives transcripts and a recording link valid 1 hour.
-- **Webhooks** (opt-in by name in `manage_webhook_settings` or a webhook subscription): `sms_received`, `call_received`, `voicemail_received`, `phone_number_activated`, `phone_number_declined`, `phone_number_released`, `phone_number_port_out`.
+- **Webhooks** (opt-in by name in `manage_webhook_settings` or a webhook subscription): `sms_received`, `call_received`, `voicemail_received`, `phone_number_activated`, `phone_number_declined`, `phone_number_released`, `phone_number_port_out`, `phone_number_kyc_comment`, `phone_number_kyc_resubmitted`.
+
+## Fix a declined identity review
+
+A declined review does **not** lose the money: the payment is kept and the monthly charge is paused (the user gets an email and `phone_number_declined`).
+
+1. `phone_numbers_read` `kyc_review` (`number_id`): which requirements were rejected (`needs_fix`), the fields to send again and the reviewer's comments.
+2. `fix_phone_number_kyc` `resubmit` with ONLY the corrected `values`, `documents` (base64) and/or `end_user` (new address). It is never charged again; the number goes back to `pending_regulatory` (`phone_number_kyc_resubmitted`). If the number is no longer available (`409 phone_number_unavailable`, `keeps_payment: true`), pick another of the same country and type at no higher price with `search_available` and resubmit with `phone_number`. Never buy again.
+3. To answer the reviewer: `fix_phone_number_kyc` `reply` (`text`, optional `attachments`). New reviewer comments arrive as `phone_number_kyc_comment`.
+4. Not fixed within 30 days (or released) = the purchase is cancelled, refunded and the number released.
+
+## Let your customers verify their identity with a link
+
+For integrators whose end user must provide the identity: `manage_phone_kyc_links` `create` (`profile_username`, `country`, `number_type`, optional `phone_number`, `redirect_url` https, `language` en | es | pt-BR, `branding` company name, logo URL, `#RRGGBB` color) returns a hosted page URL: no login, single use, valid 7 days, up to 20 active links. The customer fills in their identity and documents and accepts the phone-number terms there; **the number is bought and billed on the user's own account** when they submit (paid plan checked again then), and they land on `redirect_url?kyc=submitted&country=XX`. Track links with `phone_numbers_read` `kyc_links` (status and the `number_id` bought) and the webhooks; revoke an unused link with `manage_phone_kyc_links` `revoke` (a used link cannot be revoked: release the number instead). Guide: https://docs.upload-post.com/guides/phone-number-kyc-link
 
 ## Release or move a number
 
