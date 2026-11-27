@@ -50,6 +50,7 @@ Support differs per content type — a platform in the video column is not autom
 | `manage-channels` | Edit, repost and act on live posts; Telegram chat and bot; Bluesky reads and drafts; Google Business posts, reviews, performance and location info |
 | `whitelabel-connect` | JWT connection links so your clients OAuth into your workspace |
 | `team-approvals` | Approve or reject team members' posts, team roles and activity log, webhook subscriptions (not generally available yet) |
+| `phone-numbers` | Buy and run an Upload-Post phone number: WhatsApp verification by phone call, SMS, call forwarding, voicemail, codes, usage, release |
 
 ## Agents
 
@@ -79,6 +80,8 @@ The MCP server groups its tools as follows (main ones).
 
 **DMs & automation** — `send_dm` (Instagram and Bluesky), `list_dm_conversations` (Instagram, Bluesky and WhatsApp), `manage_autodms` (one post), `create_autodm_rule`, `list_autodm_rules`, `pause_autodm_rule`, `resume_autodm_rule`, `delete_autodm_rule` (whole Instagram account).
 
+**Phone numbers** — `phone_numbers_read` (config, countries, search_available, kyc_fields, list, get, messages, calls, codes, usage, port_out_info), `purchase_phone_number` (terms + identity; `202 kyc_required` when documents are needed), `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`), `release_phone_number` (final, `confirm: true`). Paid plans only; not generally available yet (`403 phone_numbers_not_available`).
+
 **Webhooks** — `list_webhook_deliveries`, `get_webhook_delivery`, `redeliver_webhook`, `manage_webhook_settings` (account and per-profile webhook), and webhook subscriptions `list_webhook_subscriptions`, `create_webhook_subscription`, `delete_webhook_subscription`, `test_webhook_subscription` (not generally available yet).
 
 **Team and approvals** — `get_team_info` (roles, members, shared accounts, activity log), `list_pending_approvals`, `approve_post` (needs the item's `version`), `reject_post` (needs a `comment`), `edit_pending_post`, `withdraw_pending_post`. Approvals are not generally available yet.
@@ -103,6 +106,7 @@ Worth knowing before you plan around them:
 - **YouTube management** shares a daily allowance per account (2,000 units on paid plans, 200 on free; searches 5 and 1 a day). Captions are the expensive calls; the free plan cannot upload or download them.
 - **AutoDM rules** are Instagram-only and run on Instagram webhooks: up to 10 per account, 25 DMs per account every 15 minutes plus the daily DM allowance.
 - **WhatsApp** is a messaging channel, not a publishing destination: a WhatsApp Business number connected from the dashboard or the white-label connect page (Meta's Embedded Signup). `list_dm_conversations` reads its chats (since the number was connected, with `window_open_until`); sending WhatsApp messages and templates goes through the REST API (`POST /api/uploadposts/dms/send` with `platform: "whatsapp"`, https://docs.upload-post.com/api/whatsapp-dms) until `send_dm` takes it. Free text only within 24 hours of the person's last message, approved templates outside it.
+- **Phone numbers** are for paid plans ($3-$30/month plus usage on the next invoice), cannot call emergency services (112/911) and make no outbound calls. US and Canadian numbers receive SMS but cannot send yet. WhatsApp on an Upload-Post number is verified by phone call: `prepare_whatsapp`, choose **Phone call** in Meta's window, read the code with `phone_numbers_read` `codes`. Releasing is final.
 - **Bluesky DMs** need an app password created with "Allow access to your direct messages". Bluesky galleries take up to 10 images.
 - **`update_queue_settings`** replaces the configuration wholesale rather than merging.
 - **Analytics** cover 11 of the 22 platforms — the rest publish but do not report back.

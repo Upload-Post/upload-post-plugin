@@ -1,0 +1,57 @@
+---
+name: phone-numbers
+description: Buy and run an Upload-Post phone number (paid plans) to connect WhatsApp Business, receive and send SMS, forward calls and take voicemail. Covers prices, countries and identity requirements, the WhatsApp verification by phone call, reading one-time codes, voice settings, usage and releasing a number. Not for publishing posts.
+---
+
+# Upload-Post phone numbers
+
+Use this skill when the user wants a phone number from Upload-Post: to connect WhatsApp Business on a number they do not have, to receive SMS or calls (with voicemail transcripts), to forward calls, or to manage, check the cost of or release a number they already bought.
+
+Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`) and `release_phone_number`.
+
+## Before anything
+
+- **Paid plans only.** Free plans and trials get `402 phone_numbers_paid_plan_required` with an `upgrade_url`: give the user the link, do not retry.
+- **No emergency calls.** These numbers cannot call 112 / 911 and make no outbound calls at all. Say it before buying.
+- While phone numbers are not available for the account yet, every action answers `403 phone_numbers_not_available` and `phone_numbers_read` `config` says `enabled: false`. Tell the user; nothing turns it on from their side.
+- Buying, identity documents, releasing and moving a number are for the account owner (team members get `403 phone_numbers_owner_only`).
+
+## Buy a number
+
+1. `phone_numbers_read` `config`: `can_purchase` (or `reason`: `phone_numbers_paid_plan_required`, `phone_numbers_limit_reached`, `purchase_velocity`...), `max_numbers`, and the `terms_version` + `terms_url` the purchase needs.
+2. `phone_numbers_read` `countries`: countries and types on sale, cheapest first, with the monthly price, `needs_kyc`, `sms` (can receive) and `sms_send` (can send). On sale: US, GB, ES, FR, DE, IT, MX, BR; types `local`, `mobile`, `national` (no toll-free).
+3. `phone_numbers_read` `search_available` (`country`, optional `number_type`, `area_code`, `locality`, `contains`, `sms: true`): pick a number.
+4. Show the user the number, the monthly price and the terms (https://docs.upload-post.com/resources/phone-number-terms): no emergency calls, acceptable use (no spam, no adult/SHAFT/crypto content, no receiving one-time codes for third parties, no bulk account creation, no traffic pumping, no spoofing), porting authorization, data processed by our carrier in the United States. Only with their explicit OK, call `purchase_phone_number` with `accept_terms: true`, the `terms_version`, a new `purchase_intent_id` (8-100 characters; reuse it to retry the same purchase, it never charges twice) and `end_user`:
+   `{type: individual | business, first_name, last_name, business_name (business), phone (E.164), email?, address: {street_address, locality, postal_code, country_code, ...}}`. ES, DE, FR and IT numbers need an address in that country.
+5. Answers:
+   - `200`: active.
+   - `202 status: kyc_required`: nothing charged yet. `phone_numbers_read` `kyc_fields` lists what that country needs (ID or company certificate, tax id, proof of address under 3 months...). Call `purchase_phone_number` again with the same arguments and `purchase_intent_id` plus `values` / `documents`.
+   - `202 pending_regulatory`: paid, our carrier is reviewing the documents. The `phone_number_activated` or `phone_number_declined` webhook (declined = refunded) tells when it is done.
+   - `409 purchase_velocity` (one purchase every 10 minutes), `409 phone_numbers_limit_reached`, `402 phone_numbers_payment_failed`.
+
+**Price:** 1.5x our carrier's monthly cost rounded up to the next whole dollar, between **$3 and $30 a month**, no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
+
+## Connect WhatsApp with the number
+
+There are no pre-verified numbers; Meta sends the code by phone call.
+
+1. `manage_phone_number` `prepare_whatsapp` (`number_id`, optional `language`): for 30 minutes calls to the number are answered, recorded (up to 90 s) and transcribed.
+2. The user opens the WhatsApp connection (dashboard, or `get_connect_link` with `platforms: ["whatsapp"]`), adds the number in Meta's window and chooses **Phone call**, not SMS.
+3. Poll `phone_numbers_read` `codes` (`number_id`) every few seconds and give the user the code to type in Meta's window. The code also shows in the dashboard.
+
+Guide: https://docs.upload-post.com/guides/connect-whatsapp-phone-number
+
+## Use the number
+
+- **SMS:** `phone_numbers_read` `messages`; send with `send_sms` (`to` in E.164, `text` up to 1600 characters) after the user confirms the exact text. US and Canadian numbers receive SMS but cannot send yet (`403 sms_registration_required`); some numbers have no SMS (`sms_not_supported`). Recipients who replied STOP are refused (`409 recipient_opted_out`); 10 messages per recipient per 24 h; spam, adult, gambling, drugs, crypto and loan content is refused (`422 sms_content_blocked`).
+- **Calls:** `manage_phone_number` `update_voice`: `forward_to` (`tel:+E164`, `null` stops forwarding; only geographic or mobile numbers in the number's country or the end user's country), `voicemail_enabled`, `voicemail_greeting`, `recording_enabled`, `transcription_enabled`, `transcription_language`. Voicemail always tells callers the call is recorded and transcribed. `phone_numbers_read` `calls` gives transcripts and a recording link valid 1 hour.
+- **Webhooks** (opt-in by name in `manage_webhook_settings` or a webhook subscription): `sms_received`, `call_received`, `voicemail_received`, `phone_number_activated`, `phone_number_declined`, `phone_number_released`, `phone_number_port_out`.
+
+## Release or move a number
+
+- `release_phone_number` (`confirm: true`) is **final**: WhatsApp on that number stops working and the number may be given to someone else later. The monthly charge stops. Always get the user's explicit OK first.
+- When the subscription ends, numbers are suspended at once and released after 7 days.
+- To keep the number with another carrier: `phone_numbers_read` `port_out_info` gives what the new carrier asks for.
+- A number flagged for abuse (for example codes from many different services every day) can be suspended; suspended numbers are not released on their own.
+
+Reference: https://docs.upload-post.com/api/phone-numbers

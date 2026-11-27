@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- `phone-numbers` skill: buy an Upload-Post phone number (prices, countries, identity documents, terms), connect WhatsApp on it by phone call and read the code, SMS, call forwarding and voicemail, usage, release and port-out, with the MCP tools `phone_numbers_read`, `purchase_phone_number`, `send_sms`, `manage_phone_number` and `release_phone_number` (MCP 0.29.0). `FEATURES.md`, `GEMINI.md` and `README.md` list them. Not generally available yet (`403 phone_numbers_not_available`).
 - WhatsApp DMs: `manage-comments`, `FEATURES.md`, `GEMINI.md` and `README.md` cover reading WhatsApp chats with `list_dm_conversations` (`platform: "whatsapp"`), the 24-hour window and templates, and point sending to the REST API until `send_dm` accepts WhatsApp.
 
 ## [0.8.0] — unreleased
