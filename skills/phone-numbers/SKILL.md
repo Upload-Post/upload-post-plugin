@@ -26,10 +26,11 @@ Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `m
 5. Answers:
    - `200`: active.
    - `202 status: kyc_required`: nothing charged yet. `phone_numbers_read` `kyc_fields` lists what that country needs (ID or company certificate, tax id, proof of address under 3 months...). Call `purchase_phone_number` again with the same arguments and `purchase_intent_id` plus `values` / `documents`.
+   - `202 pending_payment`: paid, the order with our carrier is still being confirmed. It becomes `active` or `failed` (charge refunded) within about 15 minutes: check `phone_numbers_read` `get`, never buy again (the same `purchase_intent_id` returns the same number).
    - `202 pending_regulatory`: paid, our carrier is reviewing the documents. The `phone_number_activated` or `phone_number_declined` webhook (declined = refunded) tells when it is done.
    - `409 purchase_velocity` (one purchase every 10 minutes), `409 phone_numbers_limit_reached`, `402 phone_numbers_payment_failed`.
 
-**Price:** 1.5x our carrier's monthly cost rounded up to the next whole dollar, between **$3 and $30 a month** (the same amount in EUR or GBP for accounts billed in those; other currencies get `409 phone_numbers_currency_unsupported`), no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
+**Price:** it varies by country and number type; never quote a fixed price. It is 1.5x our carrier's monthly cost for that country and type, rounded up to the next whole dollar, between **$3 and $30 a month** (e.g. carrier cost $2.40 → $3.60 → $4; $7.30 → $10.95 → $11; under $2 → $3; anything that would go over $30 is not offered). Quote the real price from `countries` or `search_available` (the same amount in EUR or GBP for accounts billed in those; other currencies get `409 phone_numbers_currency_unsupported`), no setup fee, added to the account's subscription (prorated now). **Usage** is billed on the next invoice: outbound SMS, forwarded minutes, recording and transcription at 2x carrier cost, inbound minutes at cost, inbound SMS free (`phone_numbers_read` `usage`). Over the daily usage limit, outbound SMS, forwarding and recording stop until midnight UTC.
 
 ## Connect WhatsApp with the number
 
