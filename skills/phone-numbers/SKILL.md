@@ -7,7 +7,7 @@ description: Buy and run an Upload-Post phone number (paid plans) to connect Wha
 
 Use this skill when the user wants a phone number from Upload-Post: to connect WhatsApp Business on a number they do not have, to receive SMS or calls (with voicemail transcripts), to forward calls, or to manage, check the cost of or release a number they already bought.
 
-Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`) and `release_phone_number`.
+Tools: `phone_numbers_read` (read only), `purchase_phone_number`, `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`) and `release_phone_number`. `purchase_phone_number`, `send_sms` and `release_phone_number` first return a preview: show it to the user and call again with `confirmed: true` only after their explicit OK.
 
 ## Before anything
 
