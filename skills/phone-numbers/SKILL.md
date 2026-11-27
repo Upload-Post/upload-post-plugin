@@ -55,7 +55,7 @@ A declined review does **not** lose the money: the payment is kept and the month
 1. `phone_numbers_read` `kyc_review` (`number_id`): which requirements were rejected (`needs_fix`), the fields to send again and the reviewer's comments.
 2. `fix_phone_number_kyc` `resubmit` with ONLY the corrected `values`, `documents` (base64) and/or `end_user` (new address). It is never charged again; the number goes back to `pending_regulatory` (`phone_number_kyc_resubmitted`). If the number is no longer available (`409 phone_number_unavailable`, `keeps_payment: true`), pick another of the same country and type at no higher price with `search_available` and resubmit with `phone_number`. Never buy again. `409 phone_number_remediation_in_progress` = another correction is already being sent; `503 phone_numbers_capacity` = try again later, the payment is kept.
 3. To answer the reviewer: `fix_phone_number_kyc` `reply` (`text`, optional `attachments`). New reviewer comments arrive as `phone_number_kyc_comment`.
-4. Not fixed within 30 days (or released) = the purchase is cancelled, refunded and the number released.
+4. Not fixed within 30 days (or released) = the purchase is cancelled, refunded and the number released. The number's `remediation_deadline_at` is that last day: tell the user the date.
 
 ## Let your customers verify their identity with a link
 
