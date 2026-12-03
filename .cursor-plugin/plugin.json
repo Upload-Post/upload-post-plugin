@@ -4,6 +4,7 @@
   "description": "Publish, schedule and analyze social media on TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Reddit, Bluesky, Google Business and more from your agent. Backed by the hosted Upload-Post MCP server (one-click OAuth, no API key to copy) plus skills for cross-platform campaigns, posting queue, video repurposing, comment replies, Instagram comment-to-DM funnels and analytics. Free plan, no credit card.",
   "author": {
     "name": "Upload-Post",
+    "email": "info@upload-post.com",
     "url": "https://www.upload-post.com"
   },
   "homepage": "https://www.upload-post.com",
@@ -12,12 +13,22 @@
   "keywords": [
     "upload-post",
     "uploadpost",
-    "upload post",
-    "upload-post mcp",
-    "upload-post api",
-    "upload-post schedule",
-    "upload-post autodm"
+    "social-media",
+    "scheduling",
+    "mcp",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "linkedin",
+    "facebook",
+    "x",
+    "threads",
+    "pinterest",
+    "reddit",
+    "bluesky",
+    "autodm",
+    "analytics"
   ],
   "displayName": "Upload-Post",
-  "logo": "https://raw.githubusercontent.com/Upload-Post/upload-post-plugin/main/assets/logo.png"
+  "logo": "assets/logo.png"
 }

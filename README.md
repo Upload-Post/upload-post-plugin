@@ -91,7 +91,7 @@ The extension (`gemini-extension.json`) registers the hosted MCP server and load
 The same repo ships `.cursor-plugin/plugin.json` + `mcp.json` (Cursor Marketplace, which also feeds Grok Bot's plugin catalog) and `.grok-plugin/plugin.json` + `.mcp.json` (Grok Build plugin marketplace).
 
 - **Grok Bot:** Plugins in the sidebar → search **Upload-Post** → Add, then approve the Upload-Post sign-in.
-- **Cursor:** Marketplace → search **Upload-Post** → Add.
+- **Cursor:** Marketplace → search **Upload-Post** → Add. To test the plugin locally before installing from the Marketplace, clone this repo and copy it to `~/.cursor/plugins/local/upload-post`, then reload Cursor; on first use approve the Upload-Post sign-in (OAuth, no API key).
 - **Grok Build:** install `upload-post` from the xAI plugin marketplace.
 
 Until a listing is live, add the MCP server manually with the URL `https://mcp.upload-post.com/mcp`.
