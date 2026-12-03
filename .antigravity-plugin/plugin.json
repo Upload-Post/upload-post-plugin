@@ -1,0 +1,39 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "upload-post",
+  "displayName": "Upload-Post",
+  "version": "0.8.0",
+  "description": "Publish, schedule and analyze social media posts on TikTok, Instagram, YouTube, LinkedIn, X and 10+ more networks from your agent. OAuth sign-in, free plan.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Connect my social accounts to Upload-Post",
+    "Post this video to TikTok, Instagram Reels and YouTube Shorts tomorrow at 9am",
+    "Show me last week's analytics across all my social accounts"
+  ],
+  "author": {
+    "name": "Upload-Post",
+    "email": "info@upload-post.com",
+    "url": "https://www.upload-post.com"
+  },
+  "homepage": "https://docs.upload-post.com/guides/mcp-server-integration",
+  "repository": "https://github.com/Upload-Post/upload-post-plugin",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "publishing",
+    "scheduling",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "linkedin",
+    "x",
+    "facebook",
+    "threads",
+    "pinterest",
+    "reddit",
+    "bluesky",
+    "analytics",
+    "auto-dm",
+    "comments"
+  ]
+}

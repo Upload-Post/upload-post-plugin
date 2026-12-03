@@ -1,4 +1,4 @@
-# Upload-Post for Claude, Cursor, Gemini CLI, Grok Bot and Grok Build
+# Upload-Post for Claude, Cursor, Gemini CLI, Google Antigravity, Grok Bot and Grok Build
 
 Schedule, repurpose, and grow on social media — directly from Claude (Claude.ai, Cowork and Claude Code).
 
@@ -85,6 +85,14 @@ gemini extensions install https://github.com/Upload-Post/upload-post-plugin
 ```
 
 The extension (`gemini-extension.json`) registers the hosted MCP server and loads `GEMINI.md` as context. On first use Gemini CLI opens the OAuth sign-in; run `/mcp auth upload-post` to re-authenticate.
+
+### Google Antigravity (App, IDE and CLI)
+
+```bash
+agy plugin install https://github.com/Upload-Post/upload-post-plugin
+```
+
+The plugin (`.antigravity-plugin/plugin.json` + `mcp_config.json`) registers the hosted MCP server as `upload-post_upload-post` and loads the skills and agents. OAuth uses Dynamic Client Registration: on first use Antigravity opens the browser sign-in, no API key needed. Check it with `agy plugin validate .`.
 
 ### Grok Bot, Cursor and Grok Build
 

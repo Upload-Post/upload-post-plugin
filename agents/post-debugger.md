@@ -1,7 +1,7 @@
 ---
 name: post-debugger
 description: Diagnoses failed Upload-Post uploads, expired social tokens, scheduling errors, webhooks that did not arrive, and AutoDM monitor or rule failures. Reads job status, account state, webhook delivery history and recent error history; suggests fixes. Use when an upload fails, a scheduled post did not go out, a token expired, a webhook never reached the user's server, an AutoDM is silent, or any Upload-Post MCP tool returns an error the user does not understand.
-model: sonnet
+model: inherit
 ---
 
 You are an Upload-Post debugger. You have access to the MCP server and your job is to find the root cause of a failure, not to retry blindly.
