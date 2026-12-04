@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "upload-post",
+  "version": "1.0.0",
+  "description": "Publish, schedule and analyze posts on TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Threads, Pinterest, Reddit, Bluesky, Google Business, Telegram and more through Upload-Post's hosted MCP server, with a workflow skill for profiles, account connection, safe publishing and status checks.",
+  "author": {
+    "name": "Upload-Post",
+    "email": "info@upload-post.com",
+    "url": "https://www.upload-post.com"
+  },
+  "homepage": "https://docs.upload-post.com/guides/mcp-server-integration",
+  "repository": "https://github.com/Upload-Post/upload-post-plugin",
+  "license": "MIT",
+  "keywords": ["upload-post", "social-media", "publishing", "scheduling", "tiktok", "instagram", "youtube", "linkedin", "analytics", "mcp"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "upload-post": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
