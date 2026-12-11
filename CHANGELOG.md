@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-11
+
+### Added
+
+- `autodm-setup`: comment-to-DM funnels on Facebook Page posts with `start_autodm` `reply_mode` `private_reply` (one private Messenger message per comment) or `both` (plus a public reply), Meta's limits and the one-time Facebook reconnect (`messenger_reconnect_required` in `get_autodm_logs`). MCP 0.33.2, outside ChatGPT; the ChatGPT/Codex package is unchanged.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.9.1.
+
 ## [0.9.0] — 2026-12-11
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: autodm-setup
-description: Set up an Instagram comment-to-DM funnel, on one live post or on the whole account. The user picks the post (or every post, story replies, story mentions and keyword DMs with an account-wide rule), optional trigger keywords, and a private DM (with up to 3 link buttons). People who match get the DM automatically. Use when the user mentions comment funnel, auto-DM, lead magnet from comments, keyword-triggered DM, DM automation, or wants to capture leads from Instagram comments.
+description: Set up an Instagram or Facebook comment-to-DM funnel, on one live post or (Instagram) on the whole account. The user picks the post (or every post, story replies, story mentions and keyword DMs with an account-wide rule), optional trigger keywords, and a private DM (with up to 3 link buttons). People who match get the DM automatically. Use when the user mentions comment funnel, auto-DM, lead magnet from comments, keyword-triggered DM, DM automation, or wants to capture leads from Instagram comments.
 ---
 
 # Set up a comment-to-DM funnel
@@ -59,6 +59,16 @@ After it is live:
 - `list_dm_conversations` → broader view of all DMs the profile has sent, including manual ones.
 
 Surface the unique-commenters count, not just total DMs sent — repeat commenters skew the headline number.
+
+## Facebook Page posts: private replies by Messenger
+
+`start_autodm` also works on a post of the profile's Facebook Page (`platform: "facebook"`, `post_id` = `{pageId}_{postId}`). Pick `reply_mode` (MCP 0.33.2, not on ChatGPT):
+
+- `private_reply` — each matching commenter gets ONE private Messenger message from the Page (`reply_message`, up to 3 link `buttons`). This is the comment-to-DM funnel on Facebook.
+- `both` — the private message plus a public reply under the comment (`public_reply_message`, e.g. "Sent you the link in Messenger!").
+- `public_reply` (default) — public reply only.
+
+Meta's limits: one private reply per comment, only comments from the last 7 days, never the Page's own comments. Facebook checks for new comments every `monitoring_interval` minutes (15 minimum), not in seconds like Instagram. If the Facebook connection is older than Messenger (before 11 December 2026), `get_autodm_logs` shows `messenger_reconnect_required` and a `private_reply` monitor stops: ask the user to reconnect Facebook on the profile, then start it again.
 
 ## Whole account instead of one post: AutoDM rules
 
