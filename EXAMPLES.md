@@ -147,6 +147,12 @@ and to anyone who replies to my stories with GUIDE.
 `create_autodm_rule` with `triggers: ["comment", "story_reply"]` and `trigger_keywords: ["GUIDE"]`: an account-wide rule that never expires. `list_autodm_rules` later shows its counters and whether Instagram is sending events.
 
 ```text
+Send a private Messenger message with my price list to everyone who comments on any post of my Facebook Page.
+```
+
+`create_autodm_rule` with `platform: "facebook"` and `reply_mode: "private_reply"` (add `page_id` from `get_facebook_pages` if the connection manages several Pages): one Messenger message per comment, on every post of the Page.
+
+```text
 Answer my unread Bluesky DMs.
 ```
 

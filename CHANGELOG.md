@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.2] — 2026-12-11
+
+### Added
+
+- `autodm-setup`: account-wide AutoDM rules for Facebook Pages (`create_autodm_rule` with `platform: "facebook"`, `reply_mode` private / public / both, `page_id` when the connection manages several Pages). MCP 0.33.4, outside ChatGPT. FEATURES, GEMINI and EXAMPLES no longer say rules are Instagram-only.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.9.2.
+
 ## [0.9.1] — 2026-12-11
 
 ### Added

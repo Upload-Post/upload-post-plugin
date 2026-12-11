@@ -72,7 +72,7 @@ Meta's limits: one private reply per comment, only comments from the last 7 days
 
 ## Whole account instead of one post: AutoDM rules
 
-A monitor watches **one** post and stops after 15 days. When the user wants "every post", "all my reels", story replies, story mentions or DMs with a keyword, create an **account-wide rule** instead. A rule covers every post and reel of the Instagram account, present and future, never expires and does not count toward the 2 monitors per profile per day.
+A monitor watches **one** post and stops after 15 days. When the user wants "every post", "all my reels", story replies, story mentions or DMs with a keyword, create an **account-wide rule** instead (Instagram, or a Facebook Page, below). A rule covers every post and reel of the Instagram account, present and future, never expires and does not count toward the 2 monitors per profile per day.
 
 - `create_autodm_rule` with `profile_username`, `reply_message` (up to 1000 characters, 640 with `buttons`), optional `triggers`, `trigger_keywords`, `buttons` (up to 3) and `per_user_cooldown_hours`.
 - `triggers`: `comment` (default), `story_reply`, `story_mention`, `dm_keyword`. `dm_keyword` needs `trigger_keywords`, otherwise every DM would be answered. A story mention carries no text, so keywords do not apply to it.
@@ -81,6 +81,14 @@ A monitor watches **one** post and stops after 15 days. When the user wants "eve
 - Rules run on Instagram webhooks only. Creating one subscribes the account; if Instagram refuses, nothing is created and the call returns `502 webhook_subscription_failed`: the user has to reconnect Instagram. Other errors: `409 duplicate_rule` (an identical rule exists, its `rule_id` comes back), `rule_limit_reached`, `rule_creation_in_progress` (retry in a few seconds), `503 account_rules_disabled`.
 - `list_autodm_rules` (optional `profile_username`) shows each rule's `status` (`active`, `paused`, `reconnect_required`, `stopped` with a `stop_reason` such as `account_moved`, `disabled`), its `stats`, queued `pending` DMs and `webhook` health. If `webhook.receiving_events` is false or `webhook.hint` is set, tell the user plainly: Instagram is not sending events for that account, so the rule cannot fire.
 - `pause_autodm_rule`, `resume_autodm_rule`, `delete_autodm_rule` take `rule_id`. A `stopped` rule only resumes once its Instagram account is connected to the same profile again (`409 rule_stopped` otherwise). Confirm before deleting.
+
+**Facebook Pages** (MCP 0.33.4, not on ChatGPT): `create_autodm_rule` with `platform: "facebook"` watches every post of the profile's Facebook Page, present and future, and answers each new top-level comment (only the `comment` trigger; `trigger_keywords` still filter) by `reply_mode`:
+
+- `private_reply` (default) — ONE private Messenger message from the Page per comment (`reply_message`, up to 2000 characters, 640 with up to 3 link `buttons`).
+- `both` — the private message, then `public_reply_message` under the comment (skipped if Facebook refuses the private one).
+- `public_reply` — a public reply only.
+
+If the Facebook connection manages several Pages, call `get_facebook_pages` and pass `page_id`; without it the call fails with `messenger_page_unresolved`. Up to 10 rules per Page. Meta's limits are the same as for one post: one private reply per comment, within 7 days, never to the Page's own comments. `403 messenger_reconnect_required` means the Facebook connection predates Messenger: ask the user to reconnect Facebook on the profile.
 
 Read back the triggers, keywords and DM text before creating a rule: it sends DMs as the user, with nobody reviewing each one, until it is paused.
 
