@@ -43,7 +43,7 @@ Support differs per content type — a platform in the video column is not autom
 | `schedule-campaign` | Cross-platform publishing with per-platform validation and options |
 | `posting-queue` | Recurring weekly slots, timezone, next-slot preview, best times to post and automatic slots |
 | `repurpose-video` | Long video → transcript → viral moments → cut clips → scheduled shorts |
-| `manage-comments` | Read, triage, reply and moderate comments and their replies; Instagram and Bluesky DMs; WhatsApp chats (read); Google Business reviews |
+| `manage-comments` | Read, triage, reply and moderate comments and their replies; Instagram, Bluesky and Messenger DMs; WhatsApp chats (read); Google Business reviews |
 | `autodm-setup` | Instagram comment-to-DM funnels: one post (monitor) or the whole account (rule: every post, story replies, story mentions, keyword DMs) |
 | `analyze-performance` | Analytics across accounts, interpreted, with a concrete next move |
 | `manage-youtube` | YouTube after publishing: playlists, captions, comment inbox and moderation, channel settings, search, live broadcasts and chat, daily allowance |
@@ -78,7 +78,7 @@ The MCP server groups its tools as follows (main ones).
 
 **Comments & reviews** — `get_post_comments` (replies with `commentId`), `create_comment`, `delete_comment`, `comment_action`, `public_reply_to_comment`, `reply_to_comment`, `get_google_business_reviews`, `reply_to_google_business_review`.
 
-**DMs & automation** — `send_dm` (Instagram and Bluesky), `list_dm_conversations` (Instagram, Bluesky and WhatsApp), `manage_autodms` (one post), `create_autodm_rule`, `list_autodm_rules`, `pause_autodm_rule`, `resume_autodm_rule`, `delete_autodm_rule` (whole Instagram account).
+**DMs & automation** — `send_dm` (Instagram, Bluesky and Messenger), `list_dm_conversations` (Instagram, Bluesky, WhatsApp and Messenger), `manage_autodms` (one post), `create_autodm_rule`, `list_autodm_rules`, `pause_autodm_rule`, `resume_autodm_rule`, `delete_autodm_rule` (whole Instagram account).
 
 **Phone numbers** — `phone_numbers_read` (config, countries, search_available, kyc_fields, list, get, messages, calls, codes, usage, port_out_info, kyc_review, kyc_links), `purchase_phone_number` (terms + identity; `202 kyc_required` when documents are needed), `send_sms`, `manage_phone_number` (`update_voice`, `prepare_whatsapp`), `fix_phone_number_kyc` (`resubmit` a declined identity review without paying again, `reply` to the reviewer), `manage_phone_kyc_links` (`create` / `revoke` a white-label identity link for your customer), `release_phone_number` (final, `confirm: true`). Paid plans only; not generally available yet (`403 phone_numbers_not_available`).
 
@@ -106,6 +106,7 @@ Worth knowing before you plan around them:
 - **YouTube management** shares a daily allowance per account (2,000 units on paid plans, 200 on free; searches 5 and 1 a day). Captions are the expensive calls; the free plan cannot upload or download them.
 - **AutoDM rules** are Instagram-only and run on Instagram webhooks: up to 10 per account, 25 DMs per account every 15 minutes plus the daily DM allowance.
 - **WhatsApp** is a messaging channel, not a publishing destination: a WhatsApp Business number connected from the dashboard or the white-label connect page (Meta's Embedded Signup). `list_dm_conversations` reads its chats (since the number was connected, with `window_open_until`); sending WhatsApp messages and templates goes through the REST API (`POST /api/uploadposts/dms/send` with `platform: "whatsapp"`, https://docs.upload-post.com/api/whatsapp-dms) until `send_dm` takes it. Free text only within 24 hours of the person's last message, approved templates outside it.
+- **Facebook Messenger** (`platform: "facebook"` in `send_dm` and `list_dm_conversations`) answers the Messenger inbox of the profile's Facebook Page: `recipient_id` is the person's PSID, messages only within 24 hours of their last message (`400 dm_window_blocked`). A Facebook account connected before Messenger was available must reconnect once: `403 messenger_reconnect_required` comes with a `reconnect_url` to give the user.
 - **Phone numbers** are for paid plans ($3-$30/month plus usage on the next invoice), cannot call emergency services (112/911) and make no outbound calls. US and Canadian numbers receive SMS but cannot send yet. WhatsApp on an Upload-Post number is verified by phone call: `prepare_whatsapp`, choose **Phone call** in Meta's window, read the code with `phone_numbers_read` `codes`. Releasing is final.
 - **Bluesky DMs** need an app password created with "Allow access to your direct messages". Bluesky galleries take up to 10 images.
 - **`update_queue_settings`** replaces the configuration wholesale rather than merging.
