@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.3] — 2026-12-13
+
+### Added
+
+- `autodm-setup`: account-wide AutoDM rules on TikTok, YouTube, Threads and Bluesky (`create_autodm_rule` with `platform` `tiktok` / `youtube` / `threads` / `bluesky`): a public reply to each new comment on the account, `reply_messages` rotation and `monitoring_interval`. MCP 0.33.5, outside ChatGPT. README, FEATURES and `post-debugger` no longer say rules are Instagram/Facebook only.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.9.3.
+
 ## [0.9.2] — 2026-12-11
 
 ### Added

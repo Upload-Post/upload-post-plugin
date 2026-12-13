@@ -1,6 +1,6 @@
 ---
 name: autodm-setup
-description: Set up an Instagram or Facebook comment-to-DM funnel, on one live post or (Instagram) on the whole account. The user picks the post (or every post, story replies, story mentions and keyword DMs with an account-wide rule), optional trigger keywords, and a private DM (with up to 3 link buttons). People who match get the DM automatically. Use when the user mentions comment funnel, auto-DM, lead magnet from comments, keyword-triggered DM, DM automation, or wants to capture leads from Instagram comments.
+description: Set up an Instagram or Facebook comment-to-DM funnel, on one live post or on the whole account (Instagram, Facebook Pages, and public auto-replies on TikTok, YouTube, Threads and Bluesky). The user picks the post (or every post, story replies, story mentions and keyword DMs with an account-wide rule), optional trigger keywords, and a private DM (with up to 3 link buttons). People who match get the DM automatically. Use when the user mentions comment funnel, auto-DM, lead magnet from comments, keyword-triggered DM, DM automation, or wants to capture leads from Instagram comments.
 ---
 
 # Set up a comment-to-DM funnel
@@ -72,7 +72,7 @@ Meta's limits: one private reply per comment, only comments from the last 7 days
 
 ## Whole account instead of one post: AutoDM rules
 
-A monitor watches **one** post and stops after 15 days. When the user wants "every post", "all my reels", story replies, story mentions or DMs with a keyword, create an **account-wide rule** instead (Instagram, or a Facebook Page, below). A rule covers every post and reel of the Instagram account, present and future, never expires and does not count toward the 2 monitors per profile per day.
+A monitor watches **one** post and stops after 15 days. When the user wants "every post", "all my reels", story replies, story mentions or DMs with a keyword, create an **account-wide rule** instead (Instagram; a Facebook Page or TikTok, YouTube, Threads and Bluesky, below). A rule covers every post and reel of the Instagram account, present and future, never expires and does not count toward the 2 monitors per profile per day.
 
 - `create_autodm_rule` with `profile_username`, `reply_message` (up to 1000 characters, 640 with `buttons`), optional `triggers`, `trigger_keywords`, `buttons` (up to 3) and `per_user_cooldown_hours`.
 - `triggers`: `comment` (default), `story_reply`, `story_mention`, `dm_keyword`. `dm_keyword` needs `trigger_keywords`, otherwise every DM would be answered. A story mention carries no text, so keywords do not apply to it.
@@ -89,6 +89,14 @@ A monitor watches **one** post and stops after 15 days. When the user wants "eve
 - `public_reply` — a public reply only.
 
 If the Facebook connection manages several Pages, call `get_facebook_pages` and pass `page_id`; without it the call fails with `messenger_page_unresolved`. Up to 10 rules per Page. Meta's limits are the same as for one post: one private reply per comment, within 7 days, never to the Page's own comments. `403 messenger_reconnect_required` means the Facebook connection predates Messenger: ask the user to reconnect Facebook on the profile.
+
+**TikTok, YouTube, Threads, Bluesky** (MCP 0.33.5, not on ChatGPT): `create_autodm_rule` with `platform` `tiktok`, `youtube`, `threads` or `bluesky` answers each new comment on the account with a **public reply** under it (only the `comment` trigger and `reply_mode: "public_reply"`, no `buttons`; `trigger_keywords` and `per_user_cooldown_hours` still apply).
+
+- `reply_message` up to 150 characters (TikTok), 1000 (YouTube), 500 (Threads) or 300 (Bluesky); `reply_messages` adds texts (up to 5 in total) that are rotated so the account does not repeat itself.
+- No comment webhooks here: the rule checks the account every `monitoring_interval` minutes (default and minimum 15, YouTube 30, up to 1440). TikTok, Threads and Bluesky watch the account's posts of the last 7 days (newest 10); YouTube reads the channel's newest comment threads. So replies come minutes later, not in seconds.
+- Only comments written after the rule was created (or resumed) are answered, never the account's own. At most 25 replies per check (YouTube 10), each counting toward the daily allowance. Up to 10 rules per account.
+- TikTok needs a TikTok Business connection with comment access (`400 reconnect_required` otherwise); Threads needs permission to read replies (`threads_read_replies_required`): ask the user to reconnect that network. `stop_reason: reconnect_required` means the same: reconnect, then `resume_autodm_rule`. `list_autodm_rules` shows `polling` (`last_poll_at`, `next_poll_at`, `last_error`).
+- X and LinkedIn have no account-wide rules.
 
 Read back the triggers, keywords and DM text before creating a rule: it sends DMs as the user, with nobody reviewing each one, until it is paused.
 

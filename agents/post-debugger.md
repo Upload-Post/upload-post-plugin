@@ -31,7 +31,7 @@ You are an Upload-Post debugger. You have access to the MCP server and your job 
 
 ## Silent AutoDMs
 
-For an account-wide rule, `list_autodm_rules`: `status: reconnect_required` or `stopped` (with `stop_reason`) explains it; `webhook.receiving_events: false` or a `webhook.hint` means Instagram is not sending events for that account, and reconnecting Instagram is the fix. `stats.unknown_outcome` counts DMs that may or may not have gone out (they are never resent).
+For an account-wide rule, `list_autodm_rules`: `status: reconnect_required` or `stopped` (with `stop_reason`) explains it; `webhook.receiving_events: false` or a `webhook.hint` means Instagram is not sending events for that account, and reconnecting Instagram is the fix. `stats.unknown_outcome` counts DMs that may or may not have gone out (they are never resent). TikTok, YouTube, Threads and Bluesky rules have no webhook: their `polling.last_error` and `next_poll_at` say why nothing was answered.
 
 ## Other errors worth recognising
 

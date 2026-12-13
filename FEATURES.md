@@ -44,7 +44,7 @@ Support differs per content type — a platform in the video column is not autom
 | `posting-queue` | Recurring weekly slots, timezone, next-slot preview, best times to post and automatic slots |
 | `repurpose-video` | Long video → transcript → viral moments → cut clips → scheduled shorts |
 | `manage-comments` | Read, triage, reply and moderate comments and their replies; Instagram, Bluesky and Messenger DMs; WhatsApp chats (read); Google Business reviews |
-| `autodm-setup` | Instagram comment-to-DM funnels: one post (monitor) or the whole account (rule: every post, story replies, story mentions, keyword DMs) |
+| `autodm-setup` | Instagram comment-to-DM funnels: one post (monitor) or the whole account (rule: every post, story replies, story mentions, keyword DMs); whole-account rules also on Facebook Pages and, as public replies, on TikTok, YouTube, Threads and Bluesky |
 | `analyze-performance` | Analytics across accounts, interpreted, with a concrete next move |
 | `manage-youtube` | YouTube after publishing: playlists, captions, comment inbox and moderation, channel settings, search, live broadcasts and chat, daily allowance |
 | `manage-channels` | Edit, repost and act on live posts; Telegram chat and bot; Bluesky reads and drafts; Google Business posts, reviews, performance and location info |
