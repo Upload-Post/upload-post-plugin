@@ -172,6 +172,20 @@ Which format is actually working for me?
 
 Compares engagement rate rather than raw impressions — view counts are not comparable across TikTok, Shorts and Reels.
 
+## Ads
+
+```text
+Boost my last X post in Spain with 10 EUR a day until next Friday.
+```
+
+`x_ads_read` with `action: "accounts"` (if none is connected, `manage_x_ads` with `action: "connect"` returns the link to open), `posts` for the post id and `targeting_options` (`kind: "locations"`, `params: {"q": "Spain", "location_type": "COUNTRIES"}`). Then `manage_x_ads` with `action: "boost"` and `params` with `post_id`, `daily_budget_amount_local_micro: 10000000`, `end_time` and `targeting`. It is created paused: after you approve the budget, `resume_line_item` and `resume_campaign` turn it on.
+
+```text
+How are my X ads doing this week?
+```
+
+`x_ads_read` with `action: "campaigns"`, then `insights` with their ids. Spend is `billed_charge_local_micro`, in micros.
+
 ## Debugging
 
 ```text

@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-23
+
+### Added
+
+- X Ads (`x_ads_read`, `manage_x_ads`, MCP 0.44.0): `FEATURES.md`, `GEMINI.md`, `EXAMPLES.md` and `README.md` cover boosting a post, campaigns, line items, targeting and metrics on the user's own X ad account. They now also list the ads tools for TikTok, Pinterest and ChatGPT.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.10.0. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.9.3] — 2026-12-13
 
 ### Added
