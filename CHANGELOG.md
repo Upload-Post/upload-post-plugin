@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.11.0] — 2026-12-24
+
+### Added
+
+- LinkedIn Ads (`linkedin_ads_read`, `manage_linkedin_ads`, MCP 0.47.0): `FEATURES.md`, `GEMINI.md`, `EXAMPLES.md` and `README.md` cover sponsoring a Page post, campaign groups, campaigns, creatives, targeting, reports, lead forms and conversions on the user's own LinkedIn ad account.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.11.0. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.10.0] — 2026-12-23
 
 ### Added

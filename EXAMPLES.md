@@ -186,6 +186,18 @@ How are my X ads doing this week?
 
 `x_ads_read` with `action: "campaigns"`, then `insights` with their ids. Spend is `billed_charge_local_micro`, in micros.
 
+```text
+Sponsor the last post of my LinkedIn Page in Spain with 20 EUR a day until next Friday.
+```
+
+`linkedin_ads_read` with `action: "accounts"` (if none is connected, `manage_linkedin_ads` with `action: "connect"` returns the link to open), `pages` and `page_posts` (`organization_id`) for the `post_urn`, `targeting_entities` (`params: {"facet": "locations", "query": "Spain"}`) and `budget_pricing` for the bid. Claude also asks you whether the ad is political, because LinkedIn wants that declared. Then `manage_linkedin_ads` with `action: "boost"` and `params` with `post_urn`, `daily_budget: 20`, `unit_cost`, `targeting_criteria`, `political_intent` and `run_schedule`. It is created as a draft: after you approve the budget, `resume_campaign_group`, `resume_campaign` and `resume_creative` turn it on.
+
+```text
+Which job titles did my LinkedIn campaign reach this month?
+```
+
+`linkedin_ads_read` with `action: "campaigns"`, then `insights` with the `campaign_id` and `params: {"breakdown": "job_title"}`. `totals.spend` is in the ad account's currency.
+
 ## Debugging
 
 ```text
