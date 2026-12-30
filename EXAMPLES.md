@@ -158,6 +158,20 @@ Answer my unread Bluesky DMs.
 
 `list_dm_conversations` with `platform: "bluesky"` and `read_state: "unread"`, drafts the answers for approval, then `send_dm` with the `conversation_id`.
 
+## Facebook live videos and leads
+
+```text
+I go live on my Facebook Page on Friday at 18:00. Announce it and give me what I paste into OBS.
+```
+
+`manage_facebook_page` with `action: "create_live_video"`, `status: "SCHEDULED_UNPUBLISHED"` and `planned_start_time`: shows a preview, then returns the server and the stream key.
+
+```text
+Make a Facebook lead form for my newsletter that asks for name and email.
+```
+
+Asks for the link to your privacy policy, then `manage_facebook_page` with `action: "create_lead_form"`. `facebook_page_read` with `action: "leads"` shows who filled it in.
+
 ## Analytics
 
 ```text

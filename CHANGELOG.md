@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-30
+
+### Added
+
+- Facebook Page live videos and lead forms (`manage_facebook_page`, `facebook_page_read`, MCP 0.49.0): create, schedule, end and delete lives with the user's own encoder; create lead forms and read their leads. `FEATURES.md`, `GEMINI.md`, `EXAMPLES.md`, `README.md` and `manage-channels`.
+- `manage-comments`: Messenger replies up to 7 days later with `tag: "HUMAN_AGENT"`, utility templates at any time, and likes on Instagram comments with `like_comment`.
+- `manage-channels`: like and unlike an Instagram post with `post_action`.
+
+### Changed
+
+- `unpublish_post` deletes Instagram posts, Reels, Stories and whole carousels, and Threads posts: `schedule-campaign`, `manage-channels`, `FEATURES.md` and `GEMINI.md` no longer say it cannot.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.12.0. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.11.0] — 2026-12-24
 
 ### Added
