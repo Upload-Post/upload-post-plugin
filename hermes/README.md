@@ -6,7 +6,7 @@ It is a portable Agent Plugins v1 package: `plugin.json`, `mcp.json` (the hosted
 
 ## What you need
 
-- An Upload-Post account. The free plan works (it has a monthly upload allowance and does not include TikTok); sign up during the first sign-in.
+- An Upload-Post account. The free plan works (it has a monthly upload allowance and does not include publishing to TikTok or X); sign up during the first sign-in.
 - At least one social account connected to an Upload-Post profile. The skill hands you a one-click connect link if none is.
 
 ## Hermes Agent

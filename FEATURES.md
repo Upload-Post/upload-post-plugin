@@ -111,6 +111,7 @@ Worth knowing before you plan around them:
 - **Facebook Live** works on Pages only, with at least 100 followers and an account older than 60 days (`403 facebook_live_not_eligible`). Upload-Post does not send the video: the user's encoder does.
 - **Lead forms** cannot be edited once created, and leads need Facebook connected with leads access (`403 leads_reconnect_required`: `manage_facebook_page` `leads_connect_link`).
 - **`edit_post`** works on Facebook, LinkedIn, X (Premium, edit window), Google Business and Telegram; Telegram bots can only delete messages for 48 hours.
+- **TikTok and X** need the Basic plan or higher to publish (on X also replies, quotes, reposts and edits): `403 plan_required` with an `upgrade_url`. Connecting X and reading its posts and analytics work on every plan. In a post to several networks X fails on its own and the others go out; TikTok on the free plan refuses the whole request.
 - **Bluesky**: likes, reposts, follows, lists and reports are not available; drafts are text only.
 - **YouTube management** shares a daily allowance per account (2,000 units on paid plans, 200 on free; searches 5 and 1 a day). Captions are the expensive calls; the free plan cannot upload or download them.
 - **AutoDM rules** cover an Instagram account or a Facebook Page and run on Meta's webhooks: up to 10 per account or Page; on Instagram 25 DMs per account every 15 minutes plus the daily DM allowance. Facebook rules answer comments only, by private Messenger reply, public reply or both (`page_id` when the connection manages several Pages).

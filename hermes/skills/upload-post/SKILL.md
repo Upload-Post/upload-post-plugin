@@ -24,7 +24,7 @@ Call `get_account_info` first. It validates the session and returns the account'
   ```
 
   A browser tab opens on `app.upload-post.com`; they log in or sign up (there is a free plan) and approve. On a remote host they use `hermes mcp login upload-post` over SSH port forwarding.
-- **`plan` is `Default`**: that is the free plan. It has a monthly upload allowance and cannot publish to TikTok. If the user wants TikTok, say so before preparing the post.
+- **`plan` is `Default`**: that is the free plan. It has a monthly upload allowance and cannot publish to TikTok, and publishing on X (posts, threads, replies, quotes, reposts, edits) needs the Basic plan or higher too; connecting X and reading its posts and analytics work on every plan. If the user wants to publish to TikTok or X, say so before preparing the post. If they ask to publish on X all the same, send it: the API decides.
 
 ## 2. Resolve the profile
 
@@ -53,6 +53,6 @@ After a timeout, check `get_status` or `get_history` before retrying, so the sam
 
 ## Limits and errors
 
-- When a tool returns `upgrade_url` or `next_step` (monthly allowance used up, TikTok on the free plan), do not retry: relay the message and the link.
+- When a tool returns `upgrade_url` or `next_step` (monthly allowance used up, TikTok or X on the free plan), do not retry: relay the message and the link. In a post to several networks, X can fail with `plan_required` while the others are published.
 - X has a daily allowance per plan. Past it, reads return stored data (`from_snapshot`) and posting fails with `x_daily_budget_reached` until 00:00 UTC; tell the user.
 - Summarize errors by their `error_code` and message. Never print tokens or API keys.

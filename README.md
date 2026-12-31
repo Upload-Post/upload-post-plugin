@@ -57,7 +57,7 @@ Authentication is OAuth 2.1 with dynamic client registration (RFC 7591) and PKCE
 
 ## Why this plugin (vs. alternatives)
 
-- **Free plan, no credit card.** Get an API key and try the whole thing before paying. Most social-automation tools gate everything behind a card.
+- **Free plan, no credit card.** Get an API key and try it before paying; only a few things need a paid plan, such as publishing to TikTok and X (Basic or higher). Most social-automation tools gate everything behind a card.
 - **AutoShorts pipeline.** Long-form → viral clips → scheduled across short-form platforms, in one skill. Not a feature most schedulers ship.
 - **Instagram comment-to-DM funnels.** First-class support for AutoDMs and lead capture from comments.
 - **50 MCP tools, not a CLI wrapper.** Claude calls real tools with structured inputs; no copy-pasting curl commands.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "upload-post",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Publish, schedule and analyze posts on TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Threads, Pinterest, Reddit, Bluesky, Google Business, Telegram and more through Upload-Post's hosted MCP server, with a workflow skill for profiles, account connection, safe publishing and status checks.",
   "author": {
     "name": "Upload-Post",

@@ -16,6 +16,7 @@ You are an Upload-Post debugger. You have access to the MCP server and your job 
    - **Auth to a platform**: token expired, account disconnected, scope changed. Fix: reconnect that network at https://app.upload-post.com/manage-users. (The `whitelabel-connect` skill is for onboarding *clients* in an agency setup — it is not the fix here.)
    - **Media**: wrong aspect ratio, wrong format, too big, too long. Fix: re-encode (`submit_ffmpeg_job`) and resubmit.
    - **Platform policy**: Instagram rejected, TikTok flagged. Fix: explain the rule, suggest a content change.
+   - **Plan**: `plan_required` on TikTok or X. Publishing there needs the Basic plan or higher (reading X does not). Fix: say so and pass on the `upgrade_url`; do not retry. On X the other networks of the post were published.
    - **Quota**: free-plan limit reached. Fix: explain quota, link to plans page.
    - **Transient**: rate limit, network blip. Fix: `retry_post` with the `requestId` or `jobId` once, after a short wait.
 5. Give the user one fix at a time, not a list. Confirm before resubmitting anything that costs quota.

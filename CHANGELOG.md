@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-12-31
+
+### Changed
+
+- Publishing on X (posts, threads, articles, replies, quotes, reposts and edits) needs the Basic plan or higher, like TikTok; connecting X and reading it do not. `README.md`, `FEATURES.md`, `post-debugger` and the Hermes package (1.0.1) say so.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.12.1. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.12.0] — 2026-12-30
 
 ### Added
