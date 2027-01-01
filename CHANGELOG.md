@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.13.0] — 2027-01-02
+
+### Added
+
+- Meta Ads, on Facebook and Instagram (`meta_ads_read`, `manage_meta_ads`, MCP 0.51.0): `FEATURES.md`, `GEMINI.md`, `EXAMPLES.md` and `README.md` cover promoting a published post, campaigns, ad sets, creatives, ads, targeting and metrics on the user's own Meta ad account.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.13.0. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.12.1] — 2026-12-31
 
 ### Changed

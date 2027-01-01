@@ -212,6 +212,18 @@ Which job titles did my LinkedIn campaign reach this month?
 
 `linkedin_ads_read` with `action: "campaigns"`, then `insights` with the `campaign_id` and `params: {"breakdown": "job_title"}`. `totals.spend` is in the ad account's currency.
 
+```text
+Promote the last post of my Facebook Page in Spain with 10 EUR a day until next Friday.
+```
+
+`meta_ads_read` with `action: "accounts"` (if none is connected, `manage_meta_ads` with `action: "connect"` returns the link to open), `pages` and `page_posts` (`page_id`, `params: {"eligible_only": true}`) for the `boost_post_id`. Claude also asks you who the ad promotes and who pays for it, because ads shown in the EU must say so. Then `manage_meta_ads` with `action: "boost"` and `params` with `platform: "facebook"`, `post_id`, `budget: {"amount": 10, "type": "daily"}`, `schedule: {"end_date": "..."}`, `targeting: {"countries": ["ES"]}`, `dsa_beneficiary` and `dsa_payor`. It is created paused: after you approve the budget, `resume_campaign`, `resume_adset` and `resume_ad` turn it on, and Meta bills the spend to your ad account.
+
+```text
+Which ages did my Meta campaign reach last week?
+```
+
+`meta_ads_read` with `action: "campaigns"`, then `insights` with `params: {"object_id": "...", "date_preset": "last_7d", "breakdown": "age"}`. `spend` is in the ad account's currency.
+
 ## Debugging
 
 ```text
