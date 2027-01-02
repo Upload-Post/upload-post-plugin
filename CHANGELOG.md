@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.14.0] — 2027-01-02
+
+### Added
+
+- Meta Ads: `GEMINI.md` and `EXAMPLES.md` explain how to find an Instagram post to promote (`meta_ads_read`, action `page_posts` with `platform: "instagram"`, MCP 0.52.0) and what `boost` needs for it.
+- Claude Code, Cursor, Grok, Antigravity and Gemini manifests 0.14.0. The ChatGPT/Codex package (`openai-skills/`, 1.2.0) is unchanged.
+
 ## [0.13.0] — 2027-01-02
 
 ### Added
